@@ -1,16 +1,12 @@
+"use client";
 import React, { useState } from "react";
 import emailjs from "@emailjs/browser";
-import { buttonFont, highlightFont, mainFont } from "@/app/fonts/fonts";
+import { ArrowUpRight } from "./ui/icons";
 
 const ContactForm = () => {
-    const [formData, setFormData] = useState({
-        name: "",
-        email: "",
-        subject: "",
-        message: "",
-    });
-
+    const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
     const [loading, setLoading] = useState(false);
+    const [sent, setSent] = useState(false);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
@@ -20,14 +16,13 @@ const ContactForm = () => {
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setLoading(true);
-        
         const serviceId = process.env.NEXT_PUBLIC_EMAIL_SERVICE_ID as string;
         const templateId = process.env.NEXT_PUBLIC_EMAIL_TEMPLATE_ID as string;
         const publicKey = process.env.NEXT_PUBLIC_EMAIL_PUBLIC_KEY as string;
-
         try {
             await emailjs.send(serviceId, templateId, formData, publicKey);
             setFormData({ name: "", email: "", subject: "", message: "" });
+            setSent(true);
         } catch (error) {
             console.error("Error sending email:", error);
         } finally {
@@ -35,60 +30,43 @@ const ContactForm = () => {
         }
     };
 
+    const inputClass =
+        "w-full bg-transparent border-b border-line py-3 text-ink placeholder:text-faint focus:outline-none focus:border-ink transition-colors";
+
     return (
-        <div className="max-w-4xl mx-auto p-6 md:p-10 lg:p-12 rounded-lg">
-            <div className="flex flex-col justify-center items-center w-full text-center">
-                <h3
-                    className={`${mainFont.className} text-2xl md:text-5xl font-semibold bg-gradient-to-tl from-gray-600 via-gray-200 to-gray-600 bg-clip-text text-transparent`}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-5 flex flex-col gap-6">
+                <p className="font-display text-3xl md:text-5xl font-bold tracking-tight text-ink leading-[1.02]">
+                    Let&apos;s build something.
+                </p>
+                <a
+                    href="mailto:arnabpal2002@gmail.com"
+                    className="group inline-flex items-center gap-2 text-lg text-ink-2 hover:text-accent transition-colors w-fit"
                 >
-                    Drop a <span className={`${highlightFont.className} text-white`}>Message</span>
-                </h3>
-                <p className="text-sm md:text-lg mt-2">Let&apos;s Connect! 🚀</p>
+                    arnabpal2002@gmail.com
+                    <ArrowUpRight size={18} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+                <div className="flex gap-6 text-sm text-muted">
+                    <a href={process.env.NEXT_PUBLIC_GITHUB} target="_blank" rel="noopener noreferrer" className="hover:text-ink transition-colors">GitHub</a>
+                    <a href={process.env.NEXT_PUBLIC_LINKEDIN} target="_blank" rel="noopener noreferrer" className="hover:text-ink transition-colors">LinkedIn</a>
+                    <a href={process.env.NEXT_PUBLIC_X} target="_blank" rel="noopener noreferrer" className="hover:text-ink transition-colors">X</a>
+                </div>
             </div>
 
-            <form onSubmit={handleSubmit} className="w-full flex flex-col items-center gap-4 mt-6 text-black">
-                <input
-                    type="text"
-                    name="name"
-                    placeholder="Your Name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    className="w-full sm:w-4/5 lg:w-2/3 p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-                <input
-                    type="email"
-                    name="email"
-                    placeholder="Your Email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    className="w-full sm:w-4/5 lg:w-2/3 p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-                <input
-                    type="text"
-                    name="subject"
-                    placeholder="Subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    required
-                    className="w-full sm:w-4/5 lg:w-2/3 p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-                <textarea
-                    name="message"
-                    rows={5}
-                    placeholder="Your Message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    className="w-full text-black sm:w-4/5 lg:w-2/3 p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
+            <form onSubmit={handleSubmit} className="lg:col-span-7 flex flex-col gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <input type="text" name="name" placeholder="Name" value={formData.name} onChange={handleChange} required className={inputClass} />
+                    <input type="email" name="email" placeholder="Email" value={formData.email} onChange={handleChange} required className={inputClass} />
+                </div>
+                <input type="text" name="subject" placeholder="Subject" value={formData.subject} onChange={handleChange} required className={inputClass} />
+                <textarea name="message" rows={4} placeholder="Message" value={formData.message} onChange={handleChange} required className={`${inputClass} resize-none`} />
                 <button
                     type="submit"
                     disabled={loading}
-                    className={`${buttonFont.className} mt-3 w-full sm:w-3/5 lg:w-1/3 bg-neutral-700 text-white p-3 rounded-full hover:bg-neutral-800 transition duration-300`}
+                    className="group self-start inline-flex items-center gap-2 font-display text-sm font-medium bg-ink text-white pl-6 pr-5 py-3 rounded-full hover:bg-accent transition-colors duration-300 disabled:opacity-60 mt-2"
                 >
-                    {loading ? "Sending..." : "Send Message"}
+                    {loading ? "Sending…" : sent ? "Sent — thank you" : "Send message"}
+                    {!loading && !sent && <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />}
                 </button>
             </form>
         </div>
