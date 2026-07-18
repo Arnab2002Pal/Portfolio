@@ -1,60 +1,62 @@
-import React from 'react'
+"use client";
+import React from "react";
 import Image from "next/image";
-import picture from "../../public/assets/about.jpg"
-import { highlightFont, mainFont, buttonFont } from "../app/fonts/fonts"
-import { IoIdCard } from "react-icons/io5";
+import { motion } from "motion/react";
+import { staggerContainer, staggerItem } from "@/lib/motion";
+import portrait from "../../public/assets/profile2.jpeg";
+
+const facts = [
+    { label: "Role", value: "Full Stack Developer, Bot2Do" },
+    { label: "Based in", value: "Kolkata, India · Remote" },
+    { label: "Focus", value: "Distributed Systems · AI · SaaS" },
+    { label: "Experience", value: "2+ years in production" },
+];
 
 const About = () => {
     return (
-        <div className="h-screen flex lg:flex-row justify-around items-center">
-            <div className=" md:mt-16 h-full lg:h-[80vh] w-full flex flex-col justify-center md:justify-start items-center">
-                <div className="mt-24 lg:mt-0 h-24 lg:pt-0 lg:h-1/3 w-full flex justify-center items-center text-3xl lg:text-5xl">
-                    <h2 className="font-semibold">
-                        <span className="bg-gradient-to-tl from-gray-600 via-gray-200 to-gray-600 bg-clip-text text-transparent">More about</span>
-                        <span className={`${highlightFont.className} italic text-white`}> Myself</span>
-                    </h2>
-                </div>
-
-                {/* Text for large screens */}
-                <div className={`${mainFont.className} lg:h-1/3 w-7/12 hidden lg:flex justify-center items-center text-base md:text-xl text-justify`}>
-                    Hello! I&apos;m Arnab Kumar Pal, an Associate Software Engineer from India with over 1 Year of experience developing and engineering cutting-edge products. I am passionate about crafting seamless user experiences and designing robust servers that ensure smooth functionality. I aim to create innovative solutions that resonate with audiences and drive engagement effectively.
-                </div>
-
-                {/* Text for small to medium screens */}
-                <div className={`${mainFont.className} lg:h-1/3 w-11/12 sm:w-7/12 flex lg:hidden justify-center items-center text-base md:text-xl text-justify`}>
-                    Hello! I&apos;m Arnab Kumar Pal, an Associate Software Engineer from India with 1+ year of experience in developing user-centric products and scalable servers. I&apos;m passionate about creating innovative solutions that drive engagement and ensure smooth performance.
-                </div>
-
-                <div className={`h-1/3 md:w-7/12 flex justify-center items-center`}>
-                    <a
-                        href={process.env.NEXT_PUBLIC_RESUME}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`${buttonFont.className} font-semibold flex gap-2 text-lg justify-center items-center bg-neutral-800 px-6 py-2 rounded-3xl hover:text-rose-500 transition-300`}
-                    >
-                        <span className=" text-2xl">
-                            <IoIdCard className="hover:text-white" />
-                        </span> Resume
-
-                    </a>
-                    {/* <button className="flex gap-2 text-base justify-center items-center bg-neutral-800 px-6 py-2 rounded-3xl hover:text-white">
-                        <span className='text-rose-400'>
-                            <SiGmail />
-                        </span> Mail Me
-                    </button> */}
-                </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-8">
+                <p className="font-display text-2xl md:text-4xl font-medium text-ink leading-[1.15] tracking-tight text-balance">
+                    I take end-to-end ownership of the systems I build — from database schema
+                    and API architecture through <span className="text-accent">CI/CD</span> and cloud infrastructure.
+                </p>
+                <p className="mt-8 text-base md:text-lg text-ink-2 leading-relaxed max-w-2xl">
+                    A full-stack engineer with 2+ years of production experience across
+                    high-concurrency NestJS and Elixir/OTP environments. I specialise in
+                    event-driven architecture, LLM integration, and scalable backend engineering —
+                    and I&apos;m currently driving independent full-stack product development as
+                    sole architect and engineer.
+                </p>
             </div>
-            <div className="mt-16 h-[80vh] w-full hidden lg:flex flex-col justify-center items-center">
-                <Image
-                    src={picture}
-                    alt=""
-                    width={2000}
-                    height={1500}
-                    className="w-[20rem] lg:w-[36rem] border-neutral-800 border-8 rounded-lg"
-                />
+
+            <div className="lg:col-span-4 lg:border-l lg:border-line lg:pl-8 flex flex-col gap-6">
+                <div className="relative aspect-[4/5] w-full max-w-[220px] overflow-hidden rounded-lg border border-line group">
+                    <Image
+                        src={portrait}
+                        alt="Arnab Kumar Pal"
+                        fill
+                        sizes="220px"
+                        className="object-cover grayscale contrast-[1.05] group-hover:grayscale-0 transition-all duration-500"
+                    />
+                </div>
+
+                <motion.dl
+                    variants={staggerContainer}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true }}
+                    className="flex flex-col divide-y divide-line"
+                >
+                    {facts.map((f) => (
+                        <motion.div key={f.label} variants={staggerItem} className="py-4 first:pt-0">
+                            <dt className="font-display text-[11px] tracking-[0.18em] uppercase text-faint">{f.label}</dt>
+                            <dd className="mt-1 text-sm text-ink">{f.value}</dd>
+                        </motion.div>
+                    ))}
+                </motion.dl>
             </div>
         </div>
-    )
-}
+    );
+};
 
-export default About
+export default About;

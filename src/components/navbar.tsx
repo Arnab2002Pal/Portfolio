@@ -1,118 +1,93 @@
 "use client";
 import React, { useState } from "react";
-import Image from "next/image";
-import { motion } from "motion/react";
-import { GiHamburgerMenu } from "react-icons/gi";
-import { ImCross } from "react-icons/im";
-import logo from "../../public/assets/arnablogo.png"
+import { motion, AnimatePresence } from "motion/react";
+import { Menu, Close } from "./ui/icons";
+import Magnetic from "./ui/magnetic";
+
+const links = [
+    { label: "About", href: "#about_section" },
+    { label: "Skills", href: "#skill_section" },
+    { label: "Experience", href: "#experince_section" },
+    { label: "Work", href: "#project_section" },
+    { label: "Contact", href: "#contact_section" },
+];
 
 const Navbar = () => {
     const [open, setOpen] = useState(false);
 
-    const handleOpen = () => {
-        setOpen(!open);
-    };
-
     return (
         <div id="home_section">
-            {/* Desktop Navbar */}
-            <div className="fixed top-0 left-0 right-0 bg-black border-b border-gray-800 h-16 hidden lg:flex px-10 z-50">
+            <nav className="fixed top-0 left-0 right-0 z-50 bg-canvas/80 backdrop-blur-md border-b border-line">
+                <div className="mx-auto max-w-6xl px-6 md:px-10 h-16 flex items-center justify-between">
+                    <a href="#home_section" className="font-display font-bold tracking-tight text-ink text-sm">
+                        AKP<span className="text-accent">.</span>
+                    </a>
 
-                <div className="w-full flex justify-start items-center">
-                    <Image src={logo} width={200} height={200} alt="Logo" className="w-24" />
-                </div>
-                <div className="w-full flex justify-end items-center">
-                    <ul className="flex flex-row gap-10 cursor-default font-semibold">
-                        <li className="w-full hover:text-white">
-                            <a href="#home_section">Home</a>
-                        </li>
-                        <li className="w-full hover:text-white">
-                            <a href="#about_section">About</a>
-                        </li>
-                        <li className="w-full hover:text-white">
-                            <a href="#skill_section">Skills</a>
-                        </li>
-                        <li className="w-full hover:text-white">
-                            <a href="#experince_section">Experience</a>
-                        </li>
-                        <li className="w-full hover:text-white">
-                            <a href="#project_section">Project</a>
-                        </li>
-                        <li className="w-full hover:text-white">
-                            <a href="#contact_section">Contact</a>
-                        </li>
+                    <ul className="hidden md:flex items-center gap-9 text-sm text-muted">
+                        {links.map((l) => (
+                            <li key={l.href}>
+                                <a href={l.href} className="relative hover:text-ink transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-accent hover:after:w-full after:transition-all after:duration-300">
+                                    {l.label}
+                                </a>
+                            </li>
+                        ))}
                     </ul>
-                </div>
-            </div>
 
-            {/* Mobile Navbar */}
-            <div
-                className={`fixed top-0 left-0 right-0 bg-black border-b border-gray-800 px-10 z-50 ${open ? "h-64 pt-5 items-start" : "h-16"
-                    } flex lg:hidden`}
-            >
-                <div
-                    className={`w-full flex flex-row justify-between items-center ${open && "flex-col items-start"
-                        }`}
-                >
-                    <div className="w-full">
-                        <Image src={logo} width={200} height={200} alt="Logo" className="w-16" />
+                    <div className="hidden md:block">
+                        <Magnetic>
+                            <a
+                                href={process.env.NEXT_PUBLIC_RESUME}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="font-display text-xs font-medium bg-ink text-white px-4 py-2 rounded-full hover:bg-accent transition-colors"
+                            >
+                                Résumé
+                            </a>
+                        </Magnetic>
                     </div>
+
+                    <button className="md:hidden text-ink" onClick={() => setOpen(!open)} aria-label="Menu">
+                        {open ? <Close size={22} /> : <Menu size={22} />}
+                    </button>
+                </div>
+
+                <AnimatePresence>
                     {open && (
                         <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: "auto" }}
-                            exit={{ opacity: 0, height: 0 }}
-                            transition={{ duration: 1 }}
-                            className="w-full h-full"
+                            initial={{ opacity: 0, y: -8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -8 }}
+                            transition={{ duration: 0.2 }}
+                            className="md:hidden border-t border-line bg-canvas px-6"
                         >
-                            <motion.ul
-                                initial="hidden"
-                                animate="visible"
-                                variants={{
-                                    hidden: { opacity: 0, y: -20 },
-                                    visible: {
-                                        opacity: 1,
-                                        y: 0,
-                                        transition: { staggerChildren: 0.1 },
-                                    },
-                                }}
-                                className="mt-4 flex flex-col gap-2 cursor-default font-semibold"
-                            >
-                                <li className="w-full hover:text-white">
-                                    <a href="#home_section">Home</a>
+                            <ul className="flex flex-col">
+                                {links.map((l) => (
+                                    <li key={l.href} className="border-b border-line last:border-0">
+                                        <a
+                                            href={l.href}
+                                            onClick={() => setOpen(false)}
+                                            className="block py-3 text-muted hover:text-ink transition-colors"
+                                        >
+                                            {l.label}
+                                        </a>
+                                    </li>
+                                ))}
+                                <li className="py-4">
+                                    <a
+                                        href={process.env.NEXT_PUBLIC_RESUME}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        onClick={() => setOpen(false)}
+                                        className="inline-block font-display text-xs font-medium bg-ink text-white px-4 py-2 rounded-full"
+                                    >
+                                        Résumé
+                                    </a>
                                 </li>
-                                <li className="w-full hover:text-white">
-                                    <a href="#about_section">About</a>
-                                </li>
-                                <li className="w-full hover:text-white">
-                                    <a href="#skill_section">Skills</a>
-                                </li>
-                                <li className="w-full hover:text-white">
-                                    <a href="#experince_section">Experience</a>
-                                </li>
-                                <li className="w-full hover:text-white">
-                                    <a href="#project_section">Project</a>
-                                </li>
-                                <li className="w-full hover:text-white">
-                                    <a href="#contact_section">Contact</a>
-                                </li>
-                            </motion.ul>
+                            </ul>
                         </motion.div>
                     )}
-                </div>
-
-                <div onClick={handleOpen} className="w-full flex justify-end items-center">
-                    {!open ? (
-                        <div className="hover:text-white">
-                            <GiHamburgerMenu />
-                        </div>
-                    ) : (
-                        <div className="mt-1 hover:text-white">
-                            <ImCross />
-                        </div>
-                    )}
-                </div>
-            </div>
+                </AnimatePresence>
+            </nav>
         </div>
     );
 };
