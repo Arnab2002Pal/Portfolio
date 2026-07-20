@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { spaceGrotesk, inter } from "../app/fonts/fonts";
 import Grain from "@/components/ui/grain";
-
-const cfAnalyticsToken = process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN;
 
 const siteUrl = "https://arnab-personal.tech";
 const description =
@@ -54,13 +52,7 @@ export default function RootLayout({
         />
         <Grain />
         {children}
-        {cfAnalyticsToken && (
-          <Script
-            src="https://static.cloudflareinsights.com/beacon.min.js"
-            data-cf-beacon={`{"token": "${cfAnalyticsToken}"}`}
-            strategy="afterInteractive"
-          />
-        )}
+        <Analytics />
       </body>
     </html>
   );

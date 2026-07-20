@@ -1,5 +1,5 @@
 import React from "react";
-import { education, achievements } from "@/app/utils/data";
+import { education, achievements, certifications } from "@/app/utils/data";
 
 const Footer = () => {
     return (
@@ -21,6 +21,19 @@ const Footer = () => {
                     <p className="font-display text-[11px] tracking-[0.18em] uppercase text-faint">Achievements</p>
                     {achievements.map((a) => (
                         <p key={a} className="mt-2 text-xs text-muted">{a}</p>
+                    ))}
+
+                    <p className="mt-6 font-display text-[11px] tracking-[0.18em] uppercase text-faint">Certifications</p>
+                    {certifications.map((c) => (
+                        <a
+                            key={c.credentialUrl}
+                            href={c.credentialUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-2 block text-xs text-muted hover:text-accent transition-colors"
+                        >
+                            {c.title} <span className="text-faint">— {c.issuer}, {c.date}</span>
+                        </a>
                     ))}
                 </div>
             </div>

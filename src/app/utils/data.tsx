@@ -172,3 +172,19 @@ export const education = {
 export const achievements = [
     "Hackathon 2022 — Smart Learning Management System (Frontend Developer)",
 ];
+
+export type Certification = {
+    title: string;
+    issuer: string;
+    date: string;
+    credentialUrl: string;
+};
+
+export const certifications: Certification[] = [
+    {
+        title: "Building with the Claude API",
+        issuer: "Anthropic Education",
+        date: "Jul 2026",
+        credentialUrl: "https://verify.skilljar.com/c/p2f46jcdfyii",
+    },
+];
