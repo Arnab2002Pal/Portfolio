@@ -1,0 +1,5 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <rect width="64" height="64" rx="12" fill="#0a0a0a"/>
+  <text x="30" y="42" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="28" letter-spacing="-1.5" fill="#f7f7f5">AKP</text>
+  <circle cx="53" cy="46" r="4.5" fill="#2563eb"/>
+</svg>
